@@ -151,10 +151,16 @@
       50%, 100% { opacity: 0; }
     }
 
+    .bio-group {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
     .bio {
       color: var(--muted);
       font-size: 1rem;
-      margin-top: 1.25rem;
       max-width: 64ch;
     }
 
@@ -554,7 +560,7 @@
 <body>
 
   <nav>
-    <a href="#" class="logo">cristian norwood<span>.</span></a>
+    <a href="#" class="logo">cristian norwood<span></span></a>
     <div class="nav-links">
       <a href="#projects">Case Studies</a>
       <a href="#dashboards">Dashboards</a>
@@ -946,103 +952,6 @@ ORDER BY YearsAtCompany DESC;</pre>
 
         <h4>Interactive Relational Domain Model (DrawSQL)</h4>
         <p>Entity-relationship diagram mapping customers, subscription tiers, payment records, mulch add-on requests, and weekly driver pickup schedules:</p>
-        <iframe class="embed-frame" src="https://drawsql.app/teams/yep-10/diagrams/scrappy/embed" title="Scrappy Compost Database Schema" loading="lazy"></iframe>
+        <iframe class="embed-frame" src="
 
-        <h4>Functional &amp; Non-Functional Requirements</h4>
-        <ul>
-          <li><strong>Self-Serve Onboarding:</strong> Tier selection by household square footage, encrypted payment processing, instant email confirmation, and automated propagation into the computerized customer database and weekly driver routing list (fulfillment within 7 business days).</li>
-          <li><strong>Customer Account Portal:</strong> Self-service dashboard for billing updates, mulch add-on requests, and subscription tier adjustments with real-time operational alerts.</li>
-          <li><strong>System Performance &amp; Security:</strong> &lt; 2s page load time, 99.95% uptime SLA, &lt; 0.05% error rate, end-to-end encryption at rest/in transit, and GitHub version control.</li>
-        </ul>
-
-        <h4>Stakeholder Alignment &amp; Risk Mitigation</h4>
-        <ul>
-          <li><strong>RACI / Stakeholder Matrix:</strong> Managed leadership (Melinda Greene, Rakhi Greene, Emily Loam) closely; kept Operations &amp; Logistics (Clio Mulch, Mario Flint) satisfied to prepare for production scaling if growth exceeded 30%; kept drivers and facility staff informed.</li>
-          <li><strong>Phased Agile Roadmap:</strong> Structured a 7-phase delivery schedule from requirements gathering (Jan 15) and CRM integration (Feb 15) to Google Ads launch (Feb 28), production go-live (Mar 1), and post-launch KPI evaluation (Apr 15).</li>
-        </ul>
-        <div class="modal-actions">
-          <a href="https://drawsql.app/teams/yep-10/diagrams/scrappy" target="_blank" class="btn-secondary">Open Full Diagram in DrawSQL ↗</a>
-        </div>
-      `,
-      peg: `
-        <h3>Mexican PEG Market Econometric &amp; Forecasting Model</h3>
-        <div class="tags">
-          <span class="tag">R</span>
-          <span class="tag">SQL</span>
-          <span class="tag">Linear Regression (R² = 0.901)</span>
-          <span class="tag">ARIMA</span>
-        </div>
-
-        <h4>Overview</h4>
-        <p>Developed in collaboration with SABIC Innovative Plastics as an Industrial Engineering capstone thesis at UNAM, modeling price variance and industrial demand across the Mexican polyethylene glycol (PEG) market.</p>
-
-        <h4>Methodology &amp; Impact</h4>
-        <ul>
-          <li><strong>Econometric Modeling:</strong> Built multi-variable linear regression models in R achieving an <strong>R² of 0.901</strong> to isolate key feedstock and macroeconomic price drivers.</li>
-          <li><strong>Time-Series Forecasting:</strong> Implemented ARIMA models to project quarterly demand cycles and support commercial pricing and inventory planning.</li>
-        </ul>
-      `
-    };
-
-    function openCaseStudy(id) {
-      document.getElementById('modalBody').innerHTML = caseStudies[id];
-      document.getElementById('caseModal').classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeCaseStudy() {
-      document.getElementById('caseModal').classList.remove('open');
-      document.body.style.overflow = '';
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeCaseStudy();
-    });
-
-    // Terminal Typewriter Effect
-    const typedTarget = document.getElementById('typewriter');
-    const roles = [
-      'account mgr · data analytics · marketer',
-      'sql · python · r · growth strategy',
-      'nyc · runner · coffee · builder'
-    ];
-
-    let roleIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-
-    function typeLoop() {
-      const currentPhrase = roles[roleIndex];
-
-      if (!isDeleting) {
-        charIndex++;
-        typedTarget.textContent = currentPhrase.slice(0, charIndex);
-
-        if (charIndex === currentPhrase.length) {
-          isDeleting = true;
-          setTimeout(typeLoop, 1800);
-          return;
-        }
-        setTimeout(typeLoop, 55);
-      } else {
-        charIndex--;
-        typedTarget.textContent = currentPhrase.slice(0, charIndex);
-
-        if (charIndex === 0) {
-          isDeleting = false;
-          roleIndex = (roleIndex + 1) % roles.length;
-          setTimeout(typeLoop, 350);
-          return;
-        }
-        setTimeout(typeLoop, 30);
-      }
-    }
-
-    if (typedTarget) {
-      typeLoop();
-    }
-  </script>
-
-</body>
-</html>
 
