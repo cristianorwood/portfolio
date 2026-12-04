@@ -83,6 +83,22 @@
       margin-bottom: 4rem;
     }
 
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
     h1 {
       font-size: 2rem;
       font-weight: 600;
@@ -93,7 +109,7 @@
     .role {
       color: var(--muted);
       font-size: 1.05rem;
-      margin-top: 0.35rem;
+      margin-top: 0.25rem;
     }
 
     .bio {
@@ -472,22 +488,27 @@
     <div class="nav-links">
       <a href="#projects">Case Studies</a>
       <a href="#dashboards">Dashboards</a>
+      <a href="#writing">Writing</a>
       <a href="#experience">Experience</a>
       <a href="#education">Education</a>
-      <a href="mailto:hello@cristianorwood.com">Contact</a>
     </div>
   </nav>
 
   <header>
-    <h1>Cristian Norwood</h1>
-    <p class="role">Data Analyst &amp; Account Strategist — New York City</p>
+    <div class="hero-top">
+      <img src="/avatar.png" alt="Cristian Norwood" class="avatar" onerror="this.style.display='none'" />
+      <div>
+        <h1>Cristian Norwood</h1>
+        <p class="role">Data Analyst &amp; Account Strategist — New York City</p>
+      </div>
+    </div>
     <p class="bio">
       Driven by optimizing business processes and enabling data-driven decision making. Holding a Bachelor's degree in <strong>Industrial Engineering</strong> from the National Autonomous University of Mexico (UNAM), combining statistical modeling, SQL/Python analytics, and commercial growth strategy.
     </p>
     <div class="actions">
       <a href="mailto:hello@cristianorwood.com" class="btn-primary">Get in Touch</a>
       <a href="https://public.tableau.com/app/profile/cristian.murua" target="_blank" class="btn-secondary">Tableau Public</a>
-      <a href="https://linkedin.com/in/cristianorwood" target="_blank" class="btn-secondary">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/cristian-norwood-6908661bb/" target="_blank" class="btn-secondary">LinkedIn</a>
       <a href="https://github.com/cristianorwood" target="_blank" class="btn-secondary">GitHub</a>
     </div>
   </header>
@@ -595,6 +616,24 @@
     </div>
   </section>
 
+  <section id="writing">
+    <h2>Writing</h2>
+    <div class="projects-grid">
+      <a href="https://www.linkedin.com/pulse/how-talk-like-business-analyst-cristian-norwood-ijb5e/" target="_blank" class="project-card">
+        <div class="project-card-top">
+          <h3>How to Talk Like a Business Analyst</h3>
+          <span class="project-link-hint">LinkedIn Article ↗</span>
+        </div>
+        <p>A practical guide to translating technical data findings into clear stakeholder communication, structured business requirements, and executive-ready recommendations.</p>
+        <div class="tags">
+          <span class="tag">Business Analysis</span>
+          <span class="tag">Stakeholder Communication</span>
+          <span class="tag">Data Storytelling</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
   <section id="experience">
     <h2>Experience</h2>
 
@@ -683,7 +722,7 @@
     <div class="social-links">
       <a href="mailto:hello@cristianorwood.com">hello@cristianorwood.com</a>
       <a href="https://public.tableau.com/app/profile/cristian.murua" target="_blank">Tableau</a>
-      <a href="https://linkedin.com/in/cristianorwood" target="_blank">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/cristian-norwood-6908661bb/" target="_blank">LinkedIn</a>
       <a href="https://github.com/cristianorwood" target="_blank">GitHub</a>
     </div>
   </footer>
