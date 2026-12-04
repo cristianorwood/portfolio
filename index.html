@@ -1,50 +1,170 @@
-  <section id="experience">
-    <h2>Experience</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cristian Norwood — Data Analyst &amp; Strategist</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231d4ed8'/><text x='50' y='67' font-family='system-ui,sans-serif' font-size='50' font-weight='700' fill='white' text-anchor='middle'>cn.</text></svg>" />
+  <meta name="description" content="Data Analyst &amp; Account Strategist driven by optimizing business processes and enabling data-driven decision making." />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #111111;
+      --muted: #52525b;
+      --subtle: #71717a;
+      --border: #e4e4e7;
+      --tag-bg: #f4f4f5;
+      --code-bg: #f4f4f5;
+      --overlay: rgba(15, 23, 42, 0.48);
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: rgba(29, 78, 216, 0.08);
+      --accent-border: rgba(29, 78, 216, 0.25);
+      --accent-glow: rgba(29, 78, 216, 0.06);
+    }
 
-    <div class="entry">
-      <div class="entry-top">
-        <span class="entry-title">Account Strategist</span>
-        <span class="entry-date">2026 — Present</span>
-      </div>
-      <div class="entry-sub">Google (Google Customer Solutions) · New York City</div>
-      <ul>
-        <li>Drive digital acquisition and revenue growth for mid-market clients across Google Ads.</li>
-      </ul>
-    </div>
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0d12;
+        --surface: #12151e;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --subtle: #71717a;
+        --border: #222736;
+        --tag-bg: #181c28;
+        --code-bg: #151924;
+        --overlay: rgba(0, 0, 0, 0.75);
+        --accent: #3b82f6;
+        --accent-hover: #60a5fa;
+        --accent-soft: rgba(59, 130, 246, 0.14);
+        --accent-border: rgba(59, 130, 246, 0.35);
+        --accent-glow: rgba(59, 130, 246, 0.09);
+      }
+    }
 
-    <div class="entry">
-      <div class="entry-top">
-        <span class="entry-title">Data Analyst Intern</span>
-        <span class="entry-date">2025</span>
-      </div>
-      <div class="entry-sub">Psyliq · Remote</div>
-      <ul>
-        <li>Built SQL pipelines (MySQL/PopSQL) and Tableau retention dashboards to uncover HR satisfaction drivers.</li>
-      </ul>
-    </div>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    <div class="entry">
-      <div class="entry-top">
-        <span class="entry-title">Digital Marketing Lead</span>
-        <span class="entry-date">2021 — 2026</span>
-      </div>
-      <div class="entry-sub">Yeyeko Inc. · Remote / Mexico City</div>
-      <ul>
-        <li>Led paid search, social, and SEO strategy—growing organic reach by 35%, content impact by 45%, and engagement by 15%.</li>
-      </ul>
-    </div>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(ellipse 80% 420px at 50% -80px, var(--accent-glow), transparent);
+      background-repeat: no-repeat;
+      color: var(--text);
+      line-height: 1.6;
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 6rem;
+      -webkit-font-smoothing: antialiased;
+    }
 
-    <div class="entry">
-      <div class="entry-top">
-        <span class="entry-title">Auto Sales Analyst (Co-Op)</span>
-        <span class="entry-date">2021</span>
-      </div>
-      <div class="entry-sub">SABIC Innovative Plastics · Mexico City</div>
-      <ul>
-        <li>Built polymer market models (PEG, PP, PC) and sales forecasts supporting 20% account sales growth and 15% market share expansion.</li>
-      </ul>
-    </div>
-  </section>
+    ::selection {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4rem;
+      font-size: 0.9rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      font-size: 1.2rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero / Header */
+    header {
+      margin-bottom: 4rem;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      box-shadow: 0 4px 16px var(--accent-soft);
+      background: #ffffff;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    .role {
+      color: var(--accent);
+      font-weight: 500;
+      font-size: 1.02rem;
+      margin-top: 0.25rem;
+    }
+
+    .bio {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-top: 1.25rem;
+      max-width: 64ch;
+    }
+
+    .bio strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      padding: 0.52rem 1.05rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      box-shadow: 0 2px 10px var(--accent-soft);
 
 
 
