@@ -830,10 +830,10 @@
         <h4>data preparation &amp; bigquery pipeline</h4>
         <p>validated datasets using the roccc framework, engineered <code>ride_length</code> and <code>weekday</code> fields in excel, and consolidated 12 monthly tables into a unified bigquery table for deduplication and sql analysis.</p>
         <pre>-- consolidate 12 monthly trip tables in bigquery
-create table da-project-cyclistic.da_cyclistic.yearly_data as
-select * from da-project-cyclistic.da_cyclistic.2022_08
+create or replace table \`da-project-cyclistic.da_cyclistic.yearly_data\` as
+select * from \`da-project-cyclistic.da_cyclistic.2022_08\`
 union all
-select * from da-project-cyclistic.da_cyclistic.2022_09
+select * from \`da-project-cyclistic.da_cyclistic.2022_09\`
 -- ... through 2023_07;
 
 -- trip distribution by rider segment
@@ -848,19 +848,21 @@ group by user_type;</pre>
 select user_type,
        extract(dayofweek from started_at) as day_of_week,
        round(avg(total_minutes), 2) as avg_ride_length_minutes
-from \`da_cyclistic.data2022_2023\`
+from \`da-project-cyclistic.da_cyclistic.data2022_2023\`
 group by user_type, day_of_week
 order by user_type, day_of_week;
 
 -- most frequented start and end stations
 select station_name, count(*) as ride_count
 from (
-  select start_station_name_clean as station_name from \`da-project-cyclistic.da_cyclistic.data2022_2023\`
+  select start_station_name_cleaned as station_name from \`da-project-cyclistic.da_cyclistic.data2022_2023\`
   union all
   select end_station_name_cleaned as station_name from \`da-project-cyclistic.da_cyclistic.data2022_2023\`
 )
+where station_name is not null
 group by station_name
-order by ride_count desc;</pre>
+order by ride_count desc
+limit 20;</pre>
 
         <h4>key findings &amp; strategic recommendations</h4>
         <ul>
@@ -868,6 +870,9 @@ order by ride_count desc;</pre>
           <li><strong>seasonality &amp; geo-hotspots:</strong> casual ridership surges in summer and concentrates around harbor and tourist hubs (such as streeter dr &amp; grand ave and dusable lake shore).</li>
           <li><strong>conversion strategy:</strong> launch limited-time spring/summer membership tiers, geo-targeted promotions near lakefront attractions, and discounted morning commuter trials to convert high-frequency weekend riders.</li>
         </ul>
+        <div class="modal-actions">
+          <a href="https://github.com/cristianorwood/Cyclistic-Case-Study" target="_blank" class="btn-primary">view on github ↗</a>
+        </div>
       `,
       hr: `
         <h3>a journey into job satisfaction insights</h3>
@@ -926,6 +931,7 @@ order by yearsatcompany desc;</pre>
           <li><strong>retention levers:</strong> highlighted promotion bottlenecks among high-tenure contributors and travel-related burnout segments for targeted hr intervention.</li>
         </ul>
         <div class="modal-actions">
+          <a href="https://github.com/cristianorwood/HR-Project-SQL-Psyliq" target="_blank" class="btn-primary">view on github ↗</a>
           <a href="https://public.tableau.com/app/profile/cristian.murua" target="_blank" class="btn-secondary">explore on tableau public ↗</a>
         </div>
       `,
@@ -985,6 +991,9 @@ order by yearsatcompany desc;</pre>
           <li><strong>econometric modeling:</strong> built multi-variable linear regression models in r achieving an <strong>r² of 0.901</strong> to isolate key feedstock and macroeconomic price drivers.</li>
           <li><strong>time-series forecasting:</strong> implemented arima models to project quarterly demand cycles and support commercial pricing and inventory planning.</li>
         </ul>
+        <div class="modal-actions">
+          <a href="https://github.com/cristianorwood" target="_blank" class="btn-secondary">view repositories on github ↗</a>
+        </div>
       `
     };
 
